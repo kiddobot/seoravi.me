@@ -8,7 +8,7 @@
   revealEls.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 0.08) + "s"; });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("in"); io.unobserve(t); setTimeout(function () { t.style.transitionDelay = ""; t.classList.remove("reveal"); }, 1000); } });
     }, { threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else { revealEls.forEach(function (el) { el.classList.add("in"); }); }
