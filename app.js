@@ -3,6 +3,28 @@
   var EMAIL = CFG.EMAIL || "ravichaurasia@seoravi.me";
   document.getElementById("yr").textContent = new Date().getFullYear();
 
+  // ---------- Scroll reveal ----------
+  var revealEls = document.querySelectorAll("section h2, section > p.muted, .grid .card, .steps li, .audit, .book");
+  revealEls.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 0.08) + "s"; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else { revealEls.forEach(function (el) { el.classList.add("in"); }); }
+
+  // count-up for score rings
+  function countUp(ring, target, col) {
+    var start = null, span = ring.querySelector("span");
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / 1200, 1), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      ring.style.setProperty("--v", v); span.textContent = v;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    ring.style.setProperty("--c", col); requestAnimationFrame(step);
+  }
+
   // ---------- Free SEO audit (scores only) ----------
   var form = document.getElementById("auditForm");
   var input = document.getElementById("siteUrl");
@@ -47,9 +69,8 @@
       document.getElementById("resUrl").textContent = lr.finalDisplayedUrl || lr.finalUrl || url;
       document.querySelectorAll(".score").forEach(function (el) {
         var v = scores[el.dataset.key], ring = el.querySelector(".ring");
-        ring.style.setProperty("--v", v || 0);
-        ring.style.setProperty("--c", v == null ? "var(--muted)" : colour(v));
-        ring.querySelector("span").textContent = v == null ? "–" : v;
+        if (v == null) { ring.style.setProperty("--v", 0); ring.style.setProperty("--c", "var(--muted)"); ring.querySelector("span").textContent = "–"; }
+        else countUp(ring, v, colour(v));
       });
       document.getElementById("issueCount").textContent = failed
         ? failed + " issues found that are holding your site back."

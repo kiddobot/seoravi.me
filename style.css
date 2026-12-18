@@ -65,3 +65,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-
 @media(max-width:640px){.row{grid-template-columns:1fr}}
 .book-form .btn{justify-self:start}
 footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px;color:var(--muted);font-size:.9rem}
+
+/* ---------- Animations ---------- */
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+body::before{width:420px;height:420px;background:#22c55e;top:-120px;left:-120px;animation:float1 18s ease-in-out infinite}
+body::after{width:380px;height:380px;background:#38bdf8;bottom:-140px;right:-100px;animation:float2 22s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(120px,160px) scale(1.15)}}
+@keyframes float2{50%{transform:translate(-140px,-120px) scale(1.1)}}
+.g{background-size:200% auto;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero>*{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.12s}.hero>*:nth-child(3){animation-delay:.24s}.hero>*:nth-child(4){animation-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.card,.steps li{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .7s ease}
+.grid .card:hover,.steps li:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 12px 30px -12px rgba(34,197,94,.45)}
+.hero .btn:not(.btn-ghost),#fixMail{animation:fadeUp .8s .36s both,pulse 2.6s 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 12px rgba(34,197,94,0)}}
+.ring{transition:background .2s}
+.result:not([hidden]) .score{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.result .score:nth-child(2){animation-delay:.1s}.result .score:nth-child(3){animation-delay:.2s}.result .score:nth-child(4){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.steps span{animation:none}
+.steps li.in span{animation:bounce .6s .2s both}
+@keyframes bounce{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.logo span{display:inline-block;transition:transform .3s}
+.logo:hover span{transform:rotate(-6deg) scale(1.1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
