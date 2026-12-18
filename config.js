@@ -5,5 +5,7 @@
 // still works but shares Google's small public quota and can say "busy".
 window.SITE_CONFIG = {
   EMAIL: "ravichaurasia@seoravi.me",
-  PSI_API_KEY: ""
+  PSI_API_KEY: "",
+  // Audit API (one free audit per device/IP + page fetcher). Empty = browser-only limit.
+  API_BASE: ""
 };

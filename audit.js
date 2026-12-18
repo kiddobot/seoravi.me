@@ -29,7 +29,13 @@
 
   // fetch raw text of any URL through CORS-friendly readers. Resolves {ok, status, text}
   function fetchText(url) {
-    var tries = [
+    var tries = [];
+    if (CFG.API_BASE) tries.push(function () {
+      return timeout(fetch(CFG.API_BASE + "/fetch?url=" + encodeURIComponent(url)), 20000)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.status) throw new Error(j.error || "api fetch failed"); return { ok: j.ok, status: j.status, text: j.contents || "" }; });
+    });
+    tries.push(
       function () {
         return timeout(fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(url)), 15000)
           .then(function (r) { return r.json(); })
@@ -39,7 +45,7 @@
         return timeout(fetch("https://r.jina.ai/" + url, { headers: { "X-Return-Format": "html", "X-No-Cache": "true" } }), 20000)
           .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; }); });
       }
-    ];
+    );
     var i = 0;
     function next(err) {
       if (i >= tries.length) return Promise.reject(err || new Error("fetch failed"));
@@ -55,6 +61,24 @@
     return timeout(fetch(api).then(function (r) { return r.json(); }), 90000).then(function (d) {
       if (d.error) throw new Error(d.error.message); return d.lighthouseResult;
     });
+  }
+
+
+  // ---------- device fingerprint (stays the same in incognito and on VPN) ----------
+  function hash(str) { var h1 = 0x811c9dc5, h2 = 0x1b873593; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 ^ c, 2246822507); } return ((h1 >>> 0).toString(16) + (h2 >>> 0).toString(16)); }
+  function fingerprints() {
+    var n = navigator, s = screen, gl = "", gpu = "";
+    try { var c = document.createElement("canvas").getContext("webgl"); var d = c.getExtension("WEBGL_debug_renderer_info"); gl = c.getParameter(c.VERSION); gpu = d ? c.getParameter(d.UNMASKED_RENDERER_WEBGL) : ""; } catch (e) {}
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    var stable = [n.platform, n.hardwareConcurrency, n.deviceMemory, n.maxTouchPoints, s.width + "x" + s.height, s.colorDepth, window.devicePixelRatio, tz, (n.languages || [n.language]).join(","), gpu, gl].join("|");
+    var cv = "";
+    try { var k = document.createElement("canvas"); k.width = 220; k.height = 40; var x = k.getContext("2d"); x.textBaseline = "top"; x.font = "16px Arial"; x.fillStyle = "#f60"; x.fillRect(0, 0, 100, 20); x.fillStyle = "#069"; x.fillText("Ravi SEO audit ✓", 4, 4); cv = k.toDataURL(); } catch (e) {}
+    return { fp: hash(stable), fp2: hash(stable + "|" + cv + "|" + n.userAgent) };
+  }
+  function apiPost(p, data) {
+    if (!CFG.API_BASE) return Promise.resolve(null);
+    return timeout(fetch(CFG.API_BASE + p, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }), 8000)
+      .then(function (r) { return r.json(); }).catch(function () { return null; });
   }
 
   // ---------- progress UI ----------
@@ -369,8 +393,16 @@
     if (saved() || getCookie(STORE)) { lockForm(saved()); return; }
     var url = normalise(input.value);
     if (!url) { setStatus("Please enter a valid website, like example.com", true); return; }
-    btn.disabled = true; reportEl.hidden = true; setStatus(""); showProgress();
+    btn.disabled = true; reportEl.hidden = true; setStatus("");
+    var ids = fingerprints();
+    apiPost("/check", ids).then(function (chk) {
+      if (chk && chk.allowed === false) { save({ url: url, blocked: true }); lockForm(null); return; }
+      startAudit(url, ids);
+    });
+  });
 
+  function startAudit(url, ids) {
+    showProgress();
     var origin = new URL(url).origin;
     var htmlP = fetchText(url).then(function (r) { stepDone(0); stepDone(1); return r; });
     var psiP = runPSI(url).then(function (x) { stepDone(2); return x; }, function () { stepDone(2); return null; });
@@ -388,7 +420,7 @@
       stepDone(4);
       var report = analyse(url, page.text, res[1], res[2]);
       stepDone(5);
-      save(report);
+      save(report); apiPost("/claim", { fp: ids.fp, fp2: ids.fp2, url: url });
       setTimeout(function () {
         progress.hidden = true; render(report); lockForm(report);
         reportEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -397,5 +429,5 @@
       progress.hidden = true; btn.disabled = false;
       setStatus(esc(err.message || "Something went wrong.") + ' Check the address and try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent("Free SEO audit for " + url) + '">email me</a> for a manual audit.', true);
     });
-  });
+  }
 })();
