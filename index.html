@@ -118,18 +118,15 @@
         <label>Your name<input name="name" required></label>
         <label>Your email<input name="email" type="email" required></label>
       </div>
-      <div class="row">
-        <label>Website<input name="website" placeholder="yourwebsite.com" required></label>
-        <label>What do you need?
-          <select name="service">
-            <option>Full SEO</option>
-            <option>Ecommerce SEO</option>
-            <option>Link Building</option>
-            <option>SEO audit report</option>
-          </select>
-        </label>
-      </div>
-      <label>Anything else?<textarea name="message" rows="4" placeholder="Your goals, current traffic, deadline..."></textarea></label>
+      <label>Website<input name="website" placeholder="yourwebsite.com" required></label>
+      <fieldset class="svc">
+          <legend>Select a service</legend>
+          <label class="opt"><input type="radio" name="service" value="Complete SEO Package" checked><span><strong>Complete SEO Package</strong><small>Technical, on-page and off-page SEO with monthly reporting</small></span></label>
+          <label class="opt"><input type="radio" name="service" value="E-commerce SEO"><span><strong>E-commerce SEO</strong><small>Product and category optimisation for online stores</small></span></label>
+          <label class="opt"><input type="radio" name="service" value="Link Building and Off-Page SEO"><span><strong>Link Building &amp; Off-Page SEO</strong><small>High-quality, relevant backlinks through outreach</small></span></label>
+          <label class="opt"><input type="radio" name="service" value="Comprehensive SEO Audit Report"><span><strong>Comprehensive SEO Audit</strong><small>Detailed report with prioritised fixes and roadmap</small></span></label>
+        </fieldset>
+      <label>Project details <span class="opt-tag">(optional)</span><textarea name="message" rows="4" placeholder="Tell me about your business goals, target audience and timeline."></textarea></label>
       <button class="btn" type="submit">Send booking request</button>
       <p class="muted small">Or email directly: <a href="mailto:ravichaurasia@seoravi.me">ravichaurasia@seoravi.me</a></p>
     </form>
