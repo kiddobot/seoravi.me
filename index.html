@@ -4,8 +4,8 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ravi Digital Marketing | SEO Expert in Dehradun | Free SEO Site Audit</title>
-<meta name="description" content="I help websites rank higher on Google. Technical SEO, on-page SEO, local SEO and content. Check your website's SEO score free and book an SEO project with Ravi Chaurasia.">
+<title>Ravi Digital Marketing | SEO Expert &amp; Free SEO Audit</title>
+<meta name="description" content="SEO expert in Dehradun helping businesses rank higher on Google. Get a free SEO audit of your website and book full SEO, e-commerce SEO or link building.">
 <link rel="canonical" href="https://seoravi.me/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,33 +59,15 @@
 
   <section id="audit" class="card audit">
     <h2>Free SEO Site Audit</h2>
-    <p class="muted">Enter your website. I'll check its scores using Google Lighthouse. To get the problems fixed, email me.</p>
+    <p class="muted">Get a detailed audit of your website: 50+ checks across On-Page SEO, Performance, Usability, Social, Links and AI Search (GEO). One free audit per visitor. To get the issues fixed, email me.</p>
     <form id="auditForm" class="audit-form" autocomplete="off">
       <label for="siteUrl" class="sr">Website URL</label>
       <input id="siteUrl" type="text" inputmode="url" placeholder="yourwebsite.com" required>
-      <select id="strategy" aria-label="Device">
-        <option value="mobile">Mobile</option>
-        <option value="desktop">Desktop</option>
-      </select>
-      <button class="btn" type="submit" id="auditBtn">Check score</button>
+      <button class="btn" type="submit" id="auditBtn">Run free audit</button>
     </form>
-
     <div id="auditStatus" class="status" aria-live="polite"></div>
-
-    <div id="auditResult" class="result" hidden>
-      <p class="checked">Results for <strong id="resUrl"></strong></p>
-      <div class="scores">
-        <div class="score" data-key="seo"><div class="ring"><span>–</span></div><p>SEO</p></div>
-        <div class="score" data-key="performance"><div class="ring"><span>–</span></div><p>Performance</p></div>
-        <div class="score" data-key="accessibility"><div class="ring"><span>–</span></div><p>Accessibility</p></div>
-        <div class="score" data-key="best-practices"><div class="ring"><span>–</span></div><p>Best Practices</p></div>
-      </div>
-      <p id="issueCount" class="muted center"></p>
-      <div class="fix">
-        <p><strong>Want these fixed?</strong> I don't share the fixes here. Email me and I'll send you a full report and a plan to fix every issue.</p>
-        <a id="fixMail" class="btn" href="mailto:ravichaurasia@seoravi.me">Email me for fixes</a>
-      </div>
-    </div>
+    <div id="auditProgress" class="progress" hidden><div class="bar"><i></i></div><ul id="progSteps"></ul></div>
+    <div id="auditReport" class="report" hidden></div>
   </section>
 
   <section id="services">
@@ -153,7 +135,8 @@
   <p class="copy">© <span id="yr"></span> Ravi Digital Marketing. All rights reserved.</p>
 </footer>
 
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="audit.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
