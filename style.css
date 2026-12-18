@@ -96,7 +96,7 @@ body::after{width:380px;height:380px;background:#38bdf8;bottom:-140px;right:-100
 .tagline{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:700;margin-top:10px;color:var(--text)}
 .hero>*:nth-child(5){animation-delay:.48s}
 @media(max-width:640px){.logo{font-size:1rem}}
-.svc{border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .svc legend{font-weight:600;font-size:.95rem;margin-bottom:8px}
 @media(max-width:640px){.svc{grid-template-columns:1fr}}
 .book-form .opt{display:block;cursor:pointer;font-weight:400}
