@@ -4,7 +4,7 @@
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   // ---------- Scroll reveal ----------
-  var revealEls = document.querySelectorAll("section h2, section > p.muted, .grid .card, .steps li, .audit, .book");
+  var revealEls = document.querySelectorAll("section h2, section > p.muted, .grid .card, .steps li, .audit, .book, .about, .faq");
   revealEls.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 0.08) + "s"; });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -34,5 +34,13 @@
       "\nService: " + f.get("service") + "\n\n" + (f.get("message") || "") + "\n";
     window.location.href = "mailto:" + EMAIL + "?subject=" +
       encodeURIComponent("SEO booking: " + f.get("website")) + "&body=" + encodeURIComponent(body);
+  });
+})();
+// reveal obfuscated email (keeps it away from spam bots)
+(function () {
+  var e = ["ravichaurasia", "seoravi.me"].join("@");
+  document.querySelectorAll("a.eml").forEach(function (a) {
+    a.href = "mailto:" + e;
+    var sp = a.querySelector("span"); if (sp) sp.textContent = e; else a.textContent = e;
   });
 })();
