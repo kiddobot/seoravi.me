@@ -7,5 +7,5 @@ window.SITE_CONFIG = {
   EMAIL: "ravichaurasia@seoravi.me",
   PSI_API_KEY: "",
   // Audit API (one free audit per device/IP + page fetcher). Empty = browser-only limit.
-  API_BASE: ""
+  API_BASE: "https://api.seoravi.me"
 };
